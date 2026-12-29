@@ -8,8 +8,8 @@
   "licence_note": "The fragments and the bond counts come from ChEMBL, so the ChEMBL terms are recorded. The authors' repository is MIT and the paper is CC BY.",
   "label_origin": "none",
   "negatives": "none",
-  "training_subset": "full",
-  "data_match": "exact",
+  "training_subset": "none",
+  "data_match": "none",
   "libraries": [
     {
       "name": "pymolgen-chembl-fragments",
@@ -28,7 +28,9 @@
       "reason": "The generator adds these fragments, one at a time, to a fragment of the input molecule.",
       "evidence": "generate_analogues.py opens the four files in model/checkpoints/chembl (ersilia-os/eos8zvb at 359d6cb28c); all four are identical to the authors' files. The stored rows are the same structures as the 16,310 records of the SDF file, in the same order. Paper (10.1021/acs.jcim.6c00689, PMC13471430): 16,309 fragments from 2.3 million compounds.",
       "confidence": "high",
-      "note": "Row order is the fragment number used by the model, starting at 0. Hydrogens are written out, and a missing hydrogen marks where a bond can be made, so 94 fragments can only be read by RDKit (2024.09.6) without its chemical checks. The authors removed fragments seen fewer than 5 times in a batch of compounds, and complex or reactive ones; the longer list was not published. The authors' own test files are named after ChEMBL 30."
+      "note": "Row order is the fragment number used by the model, starting at 0. Hydrogens are written out, and a missing hydrogen marks where a bond can be made, so 94 fragments can only be read by RDKit (2024.09.6) without its chemical checks. The authors removed fragments seen fewer than 5 times in a batch of compounds, and complex or reactive ones; the longer list was not published. The authors' own test files are named after ChEMBL 30.",
+      "training_subset": "full",
+      "data_match": "exact"
     },
     {
       "name": "pymolgen-bond-counts",
